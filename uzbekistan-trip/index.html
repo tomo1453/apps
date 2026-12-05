@@ -295,7 +295,7 @@ nav.tabs .dot { position: absolute; top: 9px; right: calc(50% - 16px); width: 8p
 
 <div id="driver" role="dialog" aria-modal="true">
   <button class="d-close" type="button" id="driverClose" aria-label="閉じる">✕</button>
-  <div class="d-label">Please take me to / Iltimos, shu manzilga</div>
+  <div class="d-label" id="dLabel"></div>
   <div class="d-name" id="dName"></div>
   <div class="d-local" id="dLocal"></div>
   <div class="d-addr" id="dAddr"></div>
@@ -370,7 +370,8 @@ const HOTELS = [
     nights: ['2026-12-30', '2026-12-31'],
     address: "Shohruh Mirzo ko'chasi 53, Samarqand",
     addressLocal: 'Самарканд, ул. Шохрух Мирзо, 53',
-    notes: ['2連泊', '電話 +998 55 703 08 08'],
+    notes: ['2連泊'],
+    phone: '+998557030808',
   },
 ];
 
@@ -483,7 +484,7 @@ const MOVE_INFO = [
 const TODOS = [
   { id: 'refund-710', text: '12/29の列車（710ФА）を払い戻す', note: 'シルクアビアの発券確認後' },
   { id: 'train-0101', text: '1/1 サマルカンド → タシケントの列車を取る', note: '未手配' },
-  { id: 'hotel-addr', text: '宿の住所を予約確認メールと照らし合わせる', note: 'アプリには調べた住所を記入済み' },
+  { id: 'hotel-addr-check', text: '宿の住所を予約確認メールと照らし合わせる', note: 'アプリには調べた住所を記入済み' },
   { id: 'bag-10kg', text: 'ブハラ便に合わせて荷物を10kg以内に収める', note: '預け10kg＋機内5kg' },
   { id: 'ponyai', text: 'Pony.aiアプリのログインを確認する', note: '12/27夜 上海で使う' },
   { id: 'sum', text: 'スムへの両替方法を決める' },
@@ -507,7 +508,7 @@ const SIGHTS = [
         tip: '人がとても多いのでスマホ・財布に注意。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/East_Nanjing_Road_at_night%2C_Shanghai.jpg/960px-East_Nanjing_Road_at_night%2C_Shanghai.jpg', credit: "EditQ / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:East_Nanjing_Road_at_night,_Shanghai.jpg' },
       { id: 'yuyuan', name: '豫園と豫園商城', en: 'Yu Garden / 豫园', amap: '豫园', tag: '街歩き・食事', icon: '🏮',
         desc: '明代の庭園と、その周りに広がる中国風の建物の商店街。夜は建物がライトアップされ、小籠包などの食べ歩きも楽しめます。',
-        tip: '庭園の中は夕方で閉まります。夜は周辺の商店街とライトアップを楽しむのがおすすめ。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Yuyuan_Garden_3.jpg/960px-Yuyuan_Garden_3.jpg', credit: "kallerna / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:Yuyuan_Garden_3.jpg' },
+        tip: '庭園の中は夕方で閉まります。夜は周辺の商店街とライトアップを楽しむのがおすすめ。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Yuyuan_Garden_2.jpg/960px-Yuyuan_Garden_2.jpg', credit: "kallerna / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:Yuyuan_Garden_2.jpg' },
     ],
   },
   {
@@ -523,7 +524,7 @@ const SIGHTS = [
         desc: '池（ハウズ）を古いメドレセが囲む旧市街の中心広場。池のほとりのチャイハナ（茶店）でひと休みするのが定番。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/45_Lab-i_Hauz_complex_1810.jpg/960px-45_Lab-i_Hauz_complex_1810.jpg', credit: "BeshevI / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:45_Lab-i_Hauz_complex_1810.jpg' },
       { id: 'domes', name: 'タキ（丸屋根のバザール）', en: 'Trading Domes (Toqi)', tag: 'お土産', icon: '🧶',
         desc: '16世紀の交差点を丸屋根で覆った市場。スザニ（刺繍布）、コウノトリ型のハサミ、絨毯、陶器などのお土産探しに。',
-        tip: '値段は交渉が基本。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Bukhara_Tok-i-Sarrafon_dome.jpg/960px-Bukhara_Tok-i-Sarrafon_dome.jpg', credit: "Ymblanter / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:Bukhara_Tok-i-Sarrafon_dome.jpg' },
+        tip: '値段は交渉が基本。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/%D0%A2%D0%BE%D0%BA%D0%B8_%D0%A1%D0%B0%D1%80%D1%80%D0%BE%D1%84%D0%BE%D0%BD_1.jpg/960px-%D0%A2%D0%BE%D0%BA%D0%B8_%D0%A1%D0%B0%D1%80%D1%80%D0%BE%D1%84%D0%BE%D0%BD_1.jpg', credit: "Arina Pan / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:%D0%A2%D0%BE%D0%BA%D0%B8_%D0%A1%D0%B0%D1%80%D1%80%D0%BE%D1%84%D0%BE%D0%BD_1.jpg' },
       { id: 'samanid', name: 'イスマイール・サーマーニー廟', en: 'Samanid Mausoleum', tag: '歴史', icon: '🧱',
         desc: '10世紀に建てられた中央アジア最古級のイスラム建築。レンガの積み方だけで繊細な模様を描いています。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Samanid_mausoleum_bukhara.jpg/960px-Samanid_mausoleum_bukhara.jpg', credit: "Hylgeriak / Wikipedia / CC BY-SA 3.0", source: 'https://commons.wikimedia.org/wiki/File:Samanid_mausoleum_bukhara.jpg' },
       { id: 'bolohauz', name: 'ボロ・ハウズ・モスク', en: 'Bolo Haouz Mosque', tag: '建築', icon: '🪵',
@@ -563,24 +564,24 @@ const SIGHTS = [
     spots: [
       { id: 'chorsu', name: 'チョルスー・バザール', en: 'Chorsu Bazaar', tag: '現地の生活', icon: '🥕',
         desc: '青い巨大ドームが目印の、タシケント最大級の市場。肉・野菜・スパイス・ナン・ドライフルーツが並び、地元の生活を間近で感じられます。',
-        tip: '地下鉄「チョルスー」駅すぐ。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Main_%27BLUE_DOME%27_market_of_Chorsu_Bazaar..JPG/960px-Main_%27BLUE_DOME%27_market_of_Chorsu_Bazaar..JPG', credit: "Rudolph.A.furtado / CC0", source: 'https://commons.wikimedia.org/wiki/File:Main_%27BLUE_DOME%27_market_of_Chorsu_Bazaar..JPG' },
+        tip: '地下鉄「チョルスー」駅すぐ。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Chorsu_bazaar_dome_78.jpg/960px-Chorsu_bazaar_dome_78.jpg', credit: "BeshevI / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:Chorsu_bazaar_dome_78.jpg' },
       { id: 'hastimam', name: 'ハズラティ・イマーム広場', en: 'Hazrati Imam Complex', tag: '歴史', icon: '📖',
         desc: 'モスクやメドレセが集まる宗教建築群。図書館には世界最古級のコーラン「ウスマーン写本」が所蔵されています。',
         tip: 'チョルスー・バザールから近いのでセットで。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Hazrat_Imam_01.jpg/960px-Hazrat_Imam_01.jpg', credit: "LBM1948 / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:Hazrat_Imam_01.jpg' },
       { id: 'metro', name: 'タシケント地下鉄の駅めぐり', en: 'Tashkent Metro', tag: '写真映え', icon: '🚇',
         desc: '駅ごとに装飾がまったく違う「地下宮殿」。写真は宇宙飛行士がテーマの「コスモナフトラル」駅。',
-        tip: '現在は駅構内の撮影OK。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Kosmonavtlar_Station_of_Tashkent_Metro_6.jpg/960px-Kosmonavtlar_Station_of_Tashkent_Metro_6.jpg', credit: "Adam Harangozó / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:Kosmonavtlar_Station_of_Tashkent_Metro_6.jpg' },
+        tip: '現在は駅構内の撮影OK。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Kosmonaut_6%2C_Metrostation_Kosmonavtlar_in_Taschkent.jpg/960px-Kosmonaut_6%2C_Metrostation_Kosmonavtlar_in_Taschkent.jpg', credit: "Schokifaktor / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:Kosmonaut_6,_Metrostation_Kosmonavtlar_in_Taschkent.jpg' },
       { id: 'minor', name: 'ミノール・モスク', en: 'Minor Mosque', tag: '建築', icon: '🤍',
         desc: '白い大理石と水色のドームが美しい、2014年完成の新しいモスク。運河沿いの静かな場所にあります。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Minor_Mosque_Tashkent.jpg/960px-Minor_Mosque_Tashkent.jpg', credit: "Yuriy Pavlovich / CC0", source: 'https://commons.wikimedia.org/wiki/File:Minor_Mosque_Tashkent.jpg' },
       { id: 'timur', name: 'アミール・ティムール広場', en: 'Amir Timur Square', tag: '街歩き', icon: '🐎',
-        desc: '英雄ティムールの騎馬像が立つ街の中心。周りにはホテル・ウズベキスタンなどの印象的な建物が並びます。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Equestrian_statue_of_Timur_in_Tashkent_04.jpg/960px-Equestrian_statue_of_Timur_in_Tashkent_04.jpg', credit: "Davide Mauro / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:Equestrian_statue_of_Timur_in_Tashkent_04.jpg' },
+        desc: '英雄ティムールの騎馬像が立つ街の中心。周りにはホテル・ウズベキスタンなどの印象的な建物が並びます。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Equestrian_statue_of_Timur_in_Tashkent.jpg/960px-Equestrian_statue_of_Timur_in_Tashkent.jpg', credit: "შალვა მინდაძე 11 / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:Equestrian_statue_of_Timur_in_Tashkent.jpg' },
     ],
   },
 ];
 
 /* ===================================================================== */
 
-const APP_VERSION = 'v10';
+const APP_VERSION = 'v11';
 const LS_PREFIX = 'uzbtrip:';
 function lsGet(key, fallback) {
   try { const v = localStorage.getItem(LS_PREFIX + key); return v === null ? fallback : v; }
@@ -732,7 +733,7 @@ function amapAppUrl(keyword, city) {
   const name = city && !keyword.includes(city) ? `${city} ${keyword}` : keyword;
   return `iosamap://poi?sourceApplication=uzbtrip&name=${encodeURIComponent(name)}&dev=0`;
 }
-function mapButtons(keyword, city, _unused, label = '地図') {
+function mapButtons(keyword, city, label = '地図') {
   return `<a class="btn ghost small" href="${esc(amapAppUrl(keyword, city))}" data-amap>📍 ${label}（高徳アプリ）</a>`;
 }
 // アプリが入っていない等で開かなかったときの案内
@@ -752,20 +753,20 @@ function nightsLabel(h) { return h.nights.map((n) => `<span class="pill gold">${
 function renderHotels() {
   const v = $('#view-hotels');
   v.innerHTML = HOTELS.map((h) => {
-    const addr = h.addressLocal || h.address;
-    const gq = h.address || h.addressLocal ? `${h.nameEn} ${h.addressLocal || h.address}` : `${h.nameEn} ${h.amapCity || ''}`;
+    const main = h.address || h.addressLocal;
+    const sub = h.address && h.addressLocal && h.addressLocal !== h.address ? h.addressLocal : '';
     return `
     <div class="card hotel">
       <div class="hotel-dates">${nightsLabel(h)}<span class="pill">${esc(h.city)}</span></div>
       <div class="hotel-name">${esc(h.name)}</div>
       <div class="hotel-en">${esc(h.nameEn)}</div>
-      ${addr ? `<div class="hotel-addr">📍 ${esc(h.address)}${h.addressLocal && h.addressLocal !== h.address ? `<br><span style="color:var(--sub)">${esc(h.addressLocal)}</span>` : ''}</div>`
+      ${main ? `<div class="hotel-addr">📍 ${esc(main)}${sub ? `<br><span style="color:var(--sub)">${esc(sub)}</span>` : ''}</div>`
              : '<div class="hotel-addr placeholder">📍 住所を記入</div>'}
       ${h.notes.length ? `<ul class="hotel-notes">${h.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
       <div class="btn-row">
         <button class="btn gold" type="button" data-driver="${esc(h.id)}">🚕 運転手に見せる</button>
       </div>
-      <div class="btn-row" style="margin-top:8px">${mapButtons(h.amapKeyword || h.addressLocal || h.nameEn, h.amapCity, gq)}
+      <div class="btn-row" style="margin-top:8px">${mapButtons(h.amapKeyword || h.nameEn, h.amapCity)}${h.phone ? `<a class="btn ghost small" href="tel:${esc(h.phone)}">📞 電話</a>` : ''}
       </div>
     </div>`;
   }).join('');
@@ -794,7 +795,7 @@ function renderSights() {
           <button type="button" class="star ${on ? 'on' : ''}" data-want="${esc(s.id)}">${on ? '★ 行きたい' : '☆ 行きたい'}</button></div>
         <div class="sight-desc">${esc(s.desc)}</div>
         ${s.tip ? `<div class="sight-tip">${esc(s.tip)}</div>` : ''}
-        <div class="sight-foot">${mapButtons(s.amap || enName, c.amapCity || c.cityEn, `${enName} ${c.cityEn}`)}</div>
+        <div class="sight-foot">${mapButtons(s.amap || enName, c.amapCity || c.cityEn)}</div>
       </div>
     </div>`;
   }).join('');
@@ -835,6 +836,9 @@ function precachePhotos() {
 function showDriver(id) {
   const h = hotelById(id);
   if (!h) return;
+  $('#dLabel').textContent = h.amapCity === '上海'
+    ? '请带我去这里 / Please take me here'
+    : 'Пожалуйста, отвезите меня сюда / Iltimos, shu manzilga';
   $('#dName').textContent = h.nameEn;
   $('#dLocal').textContent = h.nameLocal || '';
   $('#dLocal').style.display = h.nameLocal ? '' : 'none';
