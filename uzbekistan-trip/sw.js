@@ -1,12 +1,13 @@
 // オフライン対応：電波があれば最新版を取得、なければ端末に保存した版を表示する
 // index.html を更新したら CACHE の番号を上げてください
-const CACHE = 'uzbekistan-trip-v10';
+const CACHE = 'uzbekistan-trip-v11';
 // 見どころの写真（Wikimedia Commons）は別のキャッシュに保存（バージョンを上げても消さない）
 const PHOTO_CACHE = 'uzbekistan-photos';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: 'reload' でブラウザのHTTPキャッシュを通さず、必ずサーバーの最新版を保存する
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
