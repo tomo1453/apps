@@ -423,8 +423,8 @@ const DAYS = [
   {
     date: '2027-01-01', title: 'サマルカンド → タシケント', area: 'サマルカンド / タシケント', tz: 'UTC+5', stay: 'uzhotel',
     items: [
-      { time: '',      type: 'train', text: 'サマルカンド → タシケント 列車', warn: '列車は未手配です！早めに予約' },
-      { time: '',      type: 'move', text: 'タシケント着 → ホテル ウズベキスタンへ' },
+      { time: '16:57', type: 'train', text: 'サマルカンド発 アフラシャブ 767Ф（4号車 26番）' },
+      { time: '19:17', type: 'move', text: 'タシケント着 → ホテル ウズベキスタンへ' },
     ],
   },
   {
@@ -461,9 +461,9 @@ const MOVES = [
   { date: '2026-12-30', kind: '列車', name: 'シャルク 709ФА', carrier: 'Sharq',
     from: { t: '16:55', p: 'ブハラ', z: 'UTC+5' }, to: { t: '19:13', p: 'サマルカンド', z: 'UTC+5' },
     details: ['4号車 19番', '乗車券番号はメモタブ'], status: 'ok' },
-  { date: '2027-01-01', kind: '列車', name: 'サマルカンド → タシケント', carrier: '',
-    from: { t: '--:--', p: 'サマルカンド', z: 'UTC+5' }, to: { t: '--:--', p: 'タシケント', z: 'UTC+5' },
-    details: ['列車は未手配です。予約を取ってください'], status: 'unbooked' },
+  { date: '2027-01-01', kind: '列車', name: 'アフラシャブ 767Ф', carrier: 'Afrosiyob',
+    from: { t: '16:57', p: 'サマルカンド', z: 'UTC+5' }, to: { t: '19:17', p: 'タシケント', z: 'UTC+5' },
+    details: ['4号車 26番・エコノム', '311,000スム', '乗車券番号はメモタブ'], status: 'ok' },
   { date: '2027-01-02', kind: '国際線', name: 'MU6038', carrier: '中国東方航空',
     from: { t: '20:10', p: 'タシケント T2', z: 'UTC+5' }, to: { t: '06:00', p: '上海浦東 T1', z: '上海 UTC+8 ・ 1/3', next: true },
     details: ['エコノミー', '上海で荷物の受け取りは不要（スルー）'], status: 'ok' },
@@ -484,7 +484,6 @@ const MOVE_INFO = [
 // やることリスト（id はチェック状態の保存キー。変えると状態がリセットされます）
 const TODOS = [
   { id: 'refund-710', text: '12/29の列車（710ФА）を払い戻す', note: 'シルクアビアの発券確認後' },
-  { id: 'train-0101', text: '1/1 サマルカンド → タシケントの列車を取る', note: '未手配' },
   { id: 'hotel-addr-check', text: '宿の住所を予約確認メールと照らし合わせる', note: 'アプリには調べた住所を記入済み' },
   { id: 'bag-10kg', text: 'ブハラ便に合わせて荷物を10kg以内に収める', note: '預け10kg＋機内5kg' },
   { id: 'ponyai', text: 'Pony.aiアプリのログインを確認する', note: '12/27夜 上海で使う' },
@@ -582,7 +581,7 @@ const SIGHTS = [
 
 /* ===================================================================== */
 
-const APP_VERSION = 'v12';
+const APP_VERSION = 'v13';
 const LS_PREFIX = 'uzbtrip:';
 function lsGet(key, fallback) {
   try { const v = localStorage.getItem(LS_PREFIX + key); return v === null ? fallback : v; }
