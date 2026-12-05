@@ -407,9 +407,10 @@ const DAYS = [
   {
     date: '2026-12-30', title: 'ブハラ観光 → サマルカンド', area: 'ブハラ / サマルカンド', tz: 'UTC+5', stay: 'movenpick',
     items: [
-      { time: '日中',  type: 'sight', text: 'ブハラ観光' },
-      { time: '16:55', type: 'train', text: 'シャルク 709ФА ブハラ 発', note: 'サマルカンド 19:13 着。4号車19番（乗車券番号はメモタブ）' },
-      { time: '19:13', type: 'move', text: 'サマルカンド着 → モーベンピックへ' },
+      { time: '午前',  type: 'sight', text: 'ブハラ観光（駅へは早めに移動）' },
+      { time: '15:10', type: 'train', text: 'アフラシャブ 767ФА ブハラ1駅 発', note: 'サマルカンド 16:47 着（乗車券番号はメモタブ）' },
+      { time: '16:47', type: 'move', text: 'サマルカンド着 → モーベンピックへ' },
+      { time: '',      type: 'info', text: '709ФА（16:55発）は不要。持っていれば払い戻し（やることタブ）' },
     ],
   },
   {
@@ -458,9 +459,12 @@ const MOVES = [
   { date: '2026-12-29', kind: '列車', name: 'シャルク 710ФА', carrier: 'Sharq',
     from: { t: '08:45', p: 'タシケント', z: 'UTC+5' }, to: { t: '14:31', p: 'ブハラ', z: 'UTC+5' },
     details: ['払い戻し予定（シルクアビアの発券確認後）'], status: 'cancel' },
+  { date: '2026-12-30', kind: '列車', name: 'アフラシャブ 767ФА', carrier: 'Afrosiyob',
+    from: { t: '15:10', p: 'ブハラ1', z: 'UTC+5' }, to: { t: '16:47', p: 'サマルカンド', z: 'UTC+5' },
+    details: ['予約確認メール（11/26）あり', '乗車券番号はメモタブ'], status: 'ok' },
   { date: '2026-12-30', kind: '列車', name: 'シャルク 709ФА', carrier: 'Sharq',
     from: { t: '16:55', p: 'ブハラ', z: 'UTC+5' }, to: { t: '19:13', p: 'サマルカンド', z: 'UTC+5' },
-    details: ['4号車 19番', '乗車券番号はメモタブ'], status: 'ok' },
+    details: ['767ФАと同じ区間。不要なら払い戻し（4号車 19番）'], status: 'cancel' },
   { date: '2027-01-01', kind: '列車', name: 'アフラシャブ 767Ф', carrier: 'Afrosiyob',
     from: { t: '16:57', p: 'サマルカンド', z: 'UTC+5' }, to: { t: '19:17', p: 'タシケント', z: 'UTC+5' },
     details: ['4号車 26番・エコノム', '311,000スム', '乗車券番号はメモタブ'], status: 'ok' },
@@ -483,6 +487,7 @@ const MOVE_INFO = [
 
 // やることリスト（id はチェック状態の保存キー。変えると状態がリセットされます）
 const TODOS = [
+  { id: 'refund-709', text: '12/30の709ФА（767ФAと重複）が不要なら払い戻す', note: '既に取消済みならチェック' },
   { id: 'refund-710', text: '12/29の列車（710ФА）を払い戻す', note: 'シルクアビアの発券確認後' },
   { id: 'hotel-addr-check', text: '宿の住所を予約確認メールと照らし合わせる', note: 'アプリには調べた住所を記入済み' },
   { id: 'bag-10kg', text: 'ブハラ便に合わせて荷物を10kg以内に収める', note: '預け10kg＋機内5kg' },
@@ -581,7 +586,7 @@ const SIGHTS = [
 
 /* ===================================================================== */
 
-const APP_VERSION = 'v13';
+const APP_VERSION = 'v14';
 const LS_PREFIX = 'uzbtrip:';
 function lsGet(key, fallback) {
   try { const v = localStorage.getItem(LS_PREFIX + key); return v === null ? fallback : v; }
@@ -898,7 +903,8 @@ $('#view-todo').addEventListener('click', (e) => {
 const MEMO_FIELDS = [
   { id: 'pnr', label: '✈️ PNR（予約番号）', hint: '中国東方航空の予約番号', type: 'input', mode: 'latin' },
   { id: 'jmb', label: '🎫 JMB番号', hint: 'マイル積算用', type: 'input', mode: 'numeric' },
-  { id: 'ticket1230', label: '🚄 12/30 列車の乗車券番号', hint: 'シャルク 709ФА ブハラ → サマルカンド（4号車19番）', type: 'input', mode: 'latin' },
+  { id: 'ticket1230', label: '🚄 12/30 列車の乗車券番号', hint: 'アフラシャブ 767ФА ブハラ1 → サマルカンド', type: 'input', mode: 'latin' },
+  { id: 'ticket0101', label: '🚄 1/1 列車の乗車券番号', hint: 'アフラシャブ 767Ф サマルカンド → タシケント（4号車26番）', type: 'input', mode: 'latin' },
   { id: 'free', label: '📝 自由メモ', hint: '', type: 'textarea' },
 ];
 function renderMemo() {
