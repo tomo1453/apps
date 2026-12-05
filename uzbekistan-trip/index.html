@@ -339,16 +339,17 @@ const HOTELS = [
     notes: ['素泊まり', '無料キャンセル：12/27 12:00（現地）まで', 'チェックアウト 14:00'],
   },
   {
-    id: 'marhaba',
-    name: 'マルハバ ホテル＆スパ',
-    nameEn: 'Marhaba Hotel & Spa',
-    nameLocal: '',
-    city: 'タシケント（チランザール地区）', amapCity: 'Tashkent',
+    id: 'uzhotel',
+    name: 'ホテル ウズベキスタン',
+    nameEn: 'Hotel Uzbekistan',
+    nameLocal: 'Гостиница «Узбекистан»',
+    city: 'タシケント（アミール・ティムール広場前）', amapCity: 'Tashkent', amapKeyword: 'Hotel Uzbekistan',
     nights: ['2026-12-28', '2027-01-01'],
     // 住所：ウズベク語ラテン表記（address）とロシア語（addressLocal・運転手向けに大きく表示）
-    address: "Toxtagul ko'chasi 30A, Chilonzor tumani, Toshkent",
-    addressLocal: 'Ташкент, Чиланзарский р-н, ул. Тохтагул, 30А',
-    notes: ['チランザール地区', '地下鉄チランザール駅のすぐ近く'],
+    address: "Mirzamahmud Musaxonov ko'chasi 45, Toshkent",
+    addressLocal: 'Ташкент, ул. Мирзамахмуд Мусаханов, 45 (гостиница «Узбекистан»)',
+    notes: ['スタンダード シングル・朝食付き（ビュッフェ 7:00〜10:00）', 'チェックイン 14:00〜／チェックアウト 12:00まで', '12/29は06:20発の便なので朝食は間に合わない見込み', '無料キャンセル：12/28泊→12/27 23:59まで／1/1泊→12/31 23:59まで'],
+    phone: '+998781131111',
   },
   {
     id: 'munis',
@@ -388,12 +389,12 @@ const DAYS = [
     ],
   },
   {
-    date: '2026-12-28', title: '上海 → タシケント', area: '上海 / タシケント', tz: 'UTC+8 → +5', stay: 'marhaba',
+    date: '2026-12-28', title: '上海 → タシケント', area: '上海 / タシケント', tz: 'UTC+8 → +5', stay: 'uzhotel',
     items: [
       { time: '',      type: 'move', text: 'リニアで浦東空港へ', note: 'チェックアウト14:00だが、フライトに合わせて早めに出発' },
       { time: '',      type: 'info', text: '荷物を再預け入れ' },
       { time: '13:25', type: 'flight', text: 'MU6037 浦東T1 発', note: 'タシケントT2 18:20 着' },
-      { time: '18:20', type: 'move', text: 'タシケントT2 着 → マルハバ ホテル＆スパへ' },
+      { time: '18:20', type: 'move', text: 'タシケントT2 着 → ホテル ウズベキスタンへ' },
     ],
   },
   {
@@ -420,10 +421,10 @@ const DAYS = [
     ],
   },
   {
-    date: '2027-01-01', title: 'サマルカンド → タシケント', area: 'サマルカンド / タシケント', tz: 'UTC+5', stay: 'marhaba',
+    date: '2027-01-01', title: 'サマルカンド → タシケント', area: 'サマルカンド / タシケント', tz: 'UTC+5', stay: 'uzhotel',
     items: [
       { time: '',      type: 'train', text: 'サマルカンド → タシケント 列車', warn: '列車は未手配です！早めに予約' },
-      { time: '',      type: 'move', text: 'タシケント着 → マルハバ ホテル＆スパへ' },
+      { time: '',      type: 'move', text: 'タシケント着 → ホテル ウズベキスタンへ' },
     ],
   },
   {
@@ -574,14 +575,14 @@ const SIGHTS = [
       { id: 'minor', name: 'ミノール・モスク', en: 'Minor Mosque', tag: '建築', icon: '🤍',
         desc: '白い大理石と水色のドームが美しい、2014年完成の新しいモスク。運河沿いの静かな場所にあります。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Minor_Mosque_Tashkent.jpg/960px-Minor_Mosque_Tashkent.jpg', credit: "Yuriy Pavlovich / CC0", source: 'https://commons.wikimedia.org/wiki/File:Minor_Mosque_Tashkent.jpg' },
       { id: 'timur', name: 'アミール・ティムール広場', en: 'Amir Timur Square', tag: '街歩き', icon: '🐎',
-        desc: '英雄ティムールの騎馬像が立つ街の中心。周りにはホテル・ウズベキスタンなどの印象的な建物が並びます。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Equestrian_statue_of_Timur_in_Tashkent.jpg/960px-Equestrian_statue_of_Timur_in_Tashkent.jpg', credit: "შალვა მინდაძე 11 / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:Equestrian_statue_of_Timur_in_Tashkent.jpg' },
+        desc: '英雄ティムールの騎馬像が立つ街の中心。広場の目の前が泊まる「ホテル ウズベキスタン」。夜のライトアップも歩いてすぐ。', photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Equestrian_statue_of_Timur_in_Tashkent.jpg/960px-Equestrian_statue_of_Timur_in_Tashkent.jpg', credit: "შალვა მინდაძე 11 / CC BY-SA 4.0", source: 'https://commons.wikimedia.org/wiki/File:Equestrian_statue_of_Timur_in_Tashkent.jpg' },
     ],
   },
 ];
 
 /* ===================================================================== */
 
-const APP_VERSION = 'v11';
+const APP_VERSION = 'v12';
 const LS_PREFIX = 'uzbtrip:';
 function lsGet(key, fallback) {
   try { const v = localStorage.getItem(LS_PREFIX + key); return v === null ? fallback : v; }
